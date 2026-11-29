@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maré Alta — Previsão de ondas</title>
+<style>
+  :root {
+    --mar: #0b3a4a;
+    --espuma: #eaf6f4;
+    --areia: #f2d8a7;
+    --coral: #ff6b57;
+    --alga: #1f8a70;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--espuma);
+    color: var(--mar);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--mar);
+    color: var(--espuma);
+    padding: 64px 24px 96px;
+    text-align: center;
+    position: relative;
+  }
+  header h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); letter-spacing: -1px; }
+  header p { max-width: 46ch; margin: 12px auto 0; font-size: 1.15rem; opacity: .85; }
+  header::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 48px;
+    background: var(--espuma);
+    border-radius: 100% 100% 0 0 / 100% 100% 0 0;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 24px; }
+  .painel {
+    background: var(--areia);
+    border-radius: 18px;
+    padding: 28px;
+    text-align: center;
+  }
+  .painel h2 { font-size: 1.3rem; margin-bottom: 8px; }
+  #altura { font-size: 4rem; font-weight: bold; color: var(--coral); }
+  #avaliacao { margin-bottom: 18px; }
+  button {
+    font: inherit;
+    background: var(--mar);
+    color: var(--espuma);
+    border: 0;
+    padding: 12px 26px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  button:hover { background: var(--alga); }
+  button:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  h3 { margin: 40px 0 12px; font-size: 1.4rem; }
+  ul { list-style: none; }
+  li {
+    display: flex; justify-content: space-between;
+    padding: 12px 0; border-bottom: 1px solid rgba(11,58,74,.2);
+  }
+  footer { text-align: center; padding: 32px 24px; font-size: .95rem; opacity: .7; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Maré Alta</h1>
+  <p>Veja como estão as ondas nas praias da Baixada Santista antes de sair de casa.</p>
+</header>
+
+<main>
+  <section class="painel">
+    <h2>Praia Grande agora</h2>
+    <div id="altura">1,2 m</div>
+    <p id="avaliacao">Boa para surfar</p>
+    <button id="atualizar">Atualizar previsão</button>
+  </section>
+
+  <h3>Outras praias</h3>
+  <ul>
+    <li><span>Guarujá</span><span>0,9 m</span></li>
+    <li><span>Santos</span><span>0,7 m</span></li>
+    <li><span>São Vicente</span><span>1,0 m</span></li>
+    <li><span>Mongaguá</span><span>1,4 m</span></li>
+  </ul>
+</main>
+
+<footer>Site de exemplo criado para a atividade de publicação na nuvem.</footer>
+
+<script>
+  const altura = document.getElementById("altura");
+  const avaliacao = document.getElementById("avaliacao");
+  document.getElementById("atualizar").addEventListener("click", () => {
+    const m = (Math.random() * 2.2 + 0.4).toFixed(1);
+    altura.textContent = m.replace(".", ",") + " m";
+    avaliacao.textContent = m < 0.8 ? "Mar calmo, ótimo para nadar"
+                          : m < 1.6 ? "Boa para surfar"
+                          : "Ondas fortes, cuidado";
+  });
+</script>
+</body>
+</html>
